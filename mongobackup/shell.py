@@ -103,6 +103,7 @@ def untarbz(source_file_path, output_directory_path, silent=False):
         raise Exception("Your output directory isn't empty.  Aborting as "
                         + "exiting files are not overwritten by tar.")
     
-    untar_command = ("tar jxfvkCp %s %s --atime-preserve " %
+    # --atime-preserve is a GNU tar extension and is rejected by macOS tar.
+    untar_command = ("tar jxfvkCp %s %s" %
                      (source_file_path, output_directory_path))
     call(untar_command, silent=silent)
